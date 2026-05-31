@@ -1,0 +1,82 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg-base:        #07080f;
+  --bg-surface:     #0d0f1c;
+  --bg-card:        #111427;
+  --bg-card-hover:  #161a30;
+  --bg-input:       #0d0f1c;
+
+  --brand:          #7c5cfc;
+  --brand-dim:      rgba(124, 92, 252, 0.15);
+  --brand-glow:     rgba(124, 92, 252, 0.35);
+  --brand-border:   rgba(124, 92, 252, 0.4);
+
+  --border:         rgba(255, 255, 255, 0.07);
+  --border-bright:  rgba(255, 255, 255, 0.12);
+
+  --text-primary:   #e8eaf6;
+  --text-secondary: #8b92b8;
+  --text-muted:     #4e5578;
+
+  --urgent:         #ff4d6d;
+  --urgent-bg:      rgba(255, 77, 109, 0.12);
+  --urgent-border:  rgba(255, 77, 109, 0.35);
+
+  --high:           #ff8c42;
+  --high-bg:        rgba(255, 140, 66, 0.12);
+  --high-border:    rgba(255, 140, 66, 0.35);
+
+  --medium:         #f5c542;
+  --medium-bg:      rgba(245, 197, 66, 0.12);
+  --medium-border:  rgba(245, 197, 66, 0.35);
+
+  --low:            #3dd68c;
+  --low-bg:         rgba(61, 214, 140, 0.12);
+  --low-border:     rgba(61, 214, 140, 0.35);
+
+  --success:        #3dd68c;
+  --success-bg:     rgba(61, 214, 140, 0.12);
+
+  --info:           #38bdf8;
+  --info-bg:        rgba(56, 189, 248, 0.12);
+  --info-border:    rgba(56, 189, 248, 0.35);
+
+  --r-sm:  6px;
+  --r-md:  12px;
+  --r-lg:  18px;
+  --r-xl:  24px;
+
+  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --glow-brand:   0 0 24px rgba(124, 92, 252, 0.2);
+
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body { margin: 0; }
+
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.25; color: var(--text-primary); }
+p  { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-border); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
