@@ -1,7 +1,6 @@
 import { randomUUID } from "crypto";
 import type { Request, Response, NextFunction } from "express";
 
-/** Attach a unique request ID to every incoming request. */
 export function attachRequestId(
   req: Request,
   res: Response,
@@ -17,12 +16,11 @@ export interface AppError extends Error {
   statusCode?: number;
 }
 
-/** Central error handler — must be registered last. */
 export function errorHandler(
   err: AppError,
   req: Request,
   res: Response,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  
   _next: NextFunction
 ): void {
   const requestId = req.headers["x-request-id"] as string | undefined;

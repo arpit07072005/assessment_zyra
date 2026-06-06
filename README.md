@@ -1,6 +1,10 @@
-# Zyra — Counselor Student Action Center
+# Counselor Student Action Center
 
-A full-stack mini feature that helps a counselor quickly understand a student's priorities, tasks, unread messages, and urgency level.
+Technical assessment submission for Zyra.
+
+This project is a full-stack implementation of the Counselor Student Action Center.
+
+The goal is to provide counselors with a quick overview of a student's current tasks, unread messages, academic status, and urgency level from a single dashboard.
 
 ---
 
@@ -146,29 +150,25 @@ All error responses include a `requestId` for traceability.
 
 **Express + TypeScript (CommonJS)**
 
-The backend is a straightforward Express app with three layers:
+Backend Structure
 
-1. **Middleware** — `attachRequestId` stamps every request with a UUID (returned as `X-Request-Id` header). `requestLogger` logs method, path, status, duration, and request ID on response finish. `errorHandler` is the last middleware and formats all thrown errors consistently.
-
-2. **Routes** — `students.ts` handles the read path: it joins students, tasks, and messages from in-memory mock data and computes `urgencyLevel` and `unreadCount` before responding. `tasks.ts` handles the write path: it validates the incoming status against an allowlist and mutates the in-memory array (simulating a DB write).
-
-3. **Data** — `mockData.ts` holds the exact mock data as mutable arrays. In a real system this would be replaced by MongoDB queries.
-
-**Why CommonJS?** The existing `tsconfig.json` used `module: nodenext` which requires `.js` extensions on all imports. Switching to CommonJS + `moduleResolution: node` removes that friction and is compatible with Jest/ts-jest without extra config.
+- Routes handle API requests
+- Middleware manages logging and error handling
+- Mock data is stored in memory
+- Business logic is used to calculate urgency and unread counts
 
 ### Frontend
 
 **React 19 + Vite + TypeScript**
 
-- **TanStack React Query** manages all server state. `useActionCenter` fetches the full action-center payload and caches it per student ID. `useUpdateTaskStatus` runs the PATCH mutation and invalidates the cache on success, triggering a background refetch.
+Frontend Overview
 
-- **Zustand** (`taskStore`) tracks which task IDs are currently being updated. This gives immediate visual feedback (the select is disabled and shows "Saving…") while the mutation is in flight, without needing to thread mutation state through props.
+- React + TypeScript for UI
+- React Query for API data fetching
+- Zustand for lightweight client state
+- Reusable components for profile, tasks, messages, and urgency indicators
 
-- **Component breakdown:** `StudentProfile` is a pure display component. `TaskList` sorts tasks by priority (urgent → low), separates open from completed (completed tasks are in a collapsible `<details>`), and renders a `TaskCard` per task. `MessageBadge` renders the message list with unread items visually highlighted. `UrgencyBadge` maps the computed urgency level to a colour-coded badge.
-
-- **Accessibility:** All interactive elements have labels. Status selects use `aria-busy` during updates. Loading and error states use `role="status"` and `role="alert"` respectively. Completed tasks use a native `<details>`/`<summary>` for keyboard-accessible disclosure.
-
-### Performance Decisions & Tradeoffs
+## Design Choices
 
 | Decision | Rationale | Tradeoff |
 |---|---|---|
@@ -205,3 +205,14 @@ npm test
 - Student name, urgency badge, task titles, message badge
 - Error state
 - Student switching via nav
+
+## Notes
+
+This project was developed as part of the Zyra Software Engineer assessment.
+
+Focus areas:
+- Clean component structure
+- Type safety with TypeScript
+- Error handling
+- Simple and maintainable UI
+- Basic testing coverage

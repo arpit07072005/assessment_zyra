@@ -137,7 +137,7 @@ export function AppContent() {
           <div className="app-header__logo-mark" aria-hidden="true">Z</div>
           <div>
             <div className="app-header__title">Zyra</div>
-            <div className="app-header__subtitle">Action Center</div>
+            <div className="app-header__subtitle">COUNSELOR DASHBOARD</div>
           </div>
         </div>
         <div className="app-header__divider" aria-hidden="true" />
